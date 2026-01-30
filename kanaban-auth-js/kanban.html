@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Welcome to Kanban</h2>
+<button onclick="logout()">Logout</button>
+
+<div class="board">
+  <div class="column" id="todo">
+    <h3>To Do</h3>
+    <div class="list"></div>
+    <button onclick="addTask('todo')">Add</button>
+  </div>
+
+  <div class="column" id="progress">
+    <h3>In Progress</h3>
+    <div class="list"></div>
+    <button onclick="addTask('progress')">Add</button>
+  </div>
+
+  <div class="column" id="done">
+    <h3>Done</h3>
+    <div class="list"></div>
+    <button onclick="addTask('done')">Add</button>
+  </div>
+</div>
+
+<script src="kanban.js"></script>
+</body>
+</html>
+

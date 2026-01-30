@@ -1,23 +1,64 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
 
 function App() {
+  const [user, setUser] = useState(
+    localStorage.getItem("user")
+  );
+  const [tasks, setTasks] = useState({
+    todo: [],
+    progress: [],
+    done: []
+  });
+
+  const login = () => {
+    const u = prompt("Username");
+    const p = prompt("Password");
+    if (localStorage.getItem(u) === p) {
+      localStorage.setItem("user", u);
+      setUser(u);
+    } else alert("Invalid");
+  };
+
+  const signup = () => {
+    const u = prompt("Username");
+    const p = prompt("Password");
+    localStorage.setItem(u, p);
+    alert("Signup done");
+  };
+
+  const addTask = (col) => {
+    const t = prompt("Task");
+    setTasks({ ...tasks, [col]: [...tasks[col], t] });
+  };
+
+  if (!user)
+    return (
+      <div className="auth">
+        <button onClick={signup}>Signup</button>
+        <button onClick={login}>Login</button>
+      </div>
+    );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h2>Welcome {user}</h2>
+      <button onClick={() => {
+        localStorage.removeItem("user");
+        setUser(null);
+      }}>Logout</button>
+
+      <div className="board">
+        {Object.keys(tasks).map(col => (
+          <div className="column" key={col}>
+            <h3>{col}</h3>
+            {tasks[col].map((t, i) =>
+              <div className="task" key={i}>{t}</div>
+            )}
+            <button onClick={() => addTask(col)}>Add</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
